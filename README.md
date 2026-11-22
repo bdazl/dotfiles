@@ -35,6 +35,42 @@ Main installation:
 Dotbot uses `etc/install.yml` to define which files are symlinked into `$HOME`.
 All symlinked files come from `etc/`. Platform-specific manifests are applied via `etc/install.mac.extra.yml` (Darwin) and `etc/install.win.yml` (Windows/WSL). Machine-local overrides live in `local/` (not tracked).
 
+## Understanding workflows
+
+Claude Code commands and Codex skills provide equivalent read-only workflows:
+
+| Claude Code | Codex | Purpose |
+|-------------|-------|---------|
+| `/explain` | `$explain` | Explain how and why code or a change works |
+| `/quiz` | `$quiz` | Check understanding interactively |
+| `/systems` | `$systems` | Map parts, responsibilities, boundaries, and dependencies |
+
+`./install` links Claude commands individually and Codex skill directories,
+plus their shared instructions, into the respective home directories. Restart
+or reload the host session after installation if needed for discovery.
+
+Systems examples (replace `/systems` with `$systems` in Codex):
+
+- `/systems`: explore the system affected by the current branch relative to
+  its detected base's merge base, including staged, unstaged, and relevant
+  untracked changes. An empty selected change is reported and stops analysis.
+- `/systems authentication`: explore that subsystem in the current implementation.
+- `/systems --all`: explore the entire current system independently of the diff.
+- `/systems --deep --render tui`: investigate further layers with terminal output.
+- `/systems --working authentication --render web`: focus on authentication in
+  uncommitted changes and their architectural context, with web presentation.
+
+All shared Git selectors (`--working`, `--staged`, `--commit <rev>`,
+`--range <a>..<b>`, `--base <ref>`) are supported. `--all` conflicts with a
+change selector or topic. Rendering defaults to `auto`; `tui` needs no browser,
+and `web` prefers native visualization with self-contained temporary local
+HTML as fallback. Remote publication requires separate approval. Analysis
+preserves repository and remote state; temporary presentations stay outside
+the repository.
+
+Target and evidence rules live in [understanding-scope.md](etc/agents/understanding-scope.md);
+structural modeling and rendering rules live in [systems-model.md](etc/agents/systems-model.md).
+
 ## Machine-local overrides
 The `local/` directory (not tracked) holds machine-specific config that is never checked in:
 

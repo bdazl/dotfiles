@@ -39,15 +39,18 @@
     ~/.claude/commit-policy.md: etc/agents/commit-policy.md
     ~/.claude/review-scope.md: etc/agents/review-scope.md
     ~/.claude/understanding-scope.md: etc/agents/understanding-scope.md
+    ~/.claude/systems-model.md: etc/agents/systems-model.md
     ~/.codex/AGENTS.md: etc/codex/AGENTS.md
     ~/.codex/commit-policy.md: etc/agents/commit-policy.md
     ~/.codex/review-scope.md: etc/agents/review-scope.md
     ~/.codex/understanding-scope.md: etc/agents/understanding-scope.md
+    ~/.codex/systems-model.md: etc/agents/systems-model.md
     ~/.codex/skills/work: etc/codex/skills/work
     ~/.codex/skills/defect-review: etc/codex/skills/defect-review
     ~/.codex/skills/design-review: etc/codex/skills/design-review
     ~/.codex/skills/explain: etc/codex/skills/explain
     ~/.codex/skills/quiz: etc/codex/skills/quiz
+    ~/.codex/skills/systems: etc/codex/skills/systems
     ~/.conan/conan.conf: etc/conan/conan.conf
     ~/.config/atuin/config.toml: etc/atuin/config.toml
     ~/.config/cheat/conf.yml: etc/cheat/conf.yml

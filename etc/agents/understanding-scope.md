@@ -1,6 +1,6 @@
 # Understanding scope — shared target, evidence, and read-only rules
 
-Used by the educational workflows (`explain`, `quiz`). Their goal is an
+Used by the educational workflows (`explain`, `quiz`, `systems`). Their goal is an
 accurate mental model, not findings: there are no severities, no finding
 filters, and pre-existing behavior is in scope whenever it explains the
 target.
@@ -9,8 +9,11 @@ target.
 
 Have **zero side effects** on the repository and remote state. Never modify
 files, create commits, stage, stash, check out, switch or reset branches,
-or post anything remotely. Inspect other revisions with `git show
-<rev>:<path>`, `git diff`, and `git log`, never by checking them out.
+or post anything remotely. The `systems` workflow may create temporary
+presentation files outside the repository as specified in `systems-model.md`;
+this does not permit project execution side effects. Inspect other revisions
+with `git show <rev>:<path>`, `git diff`, and `git log`, never by checking
+them out.
 
 Prefer reading to running. Run code only when it answers a concrete
 question that reading cannot, and only in a way that writes no files —
@@ -53,8 +56,18 @@ definitions, documentation) before explaining. If it matches several
 unrelated things, name the candidates and ask which one is meant; if it
 matches nothing, say so and stop.
 
-A topic combined with a change selector narrows the focus: explain or quiz
-on that part of the change, using the topic to choose what matters.
+A topic combined with a change selector narrows the focus to that part of
+the change, using the topic to choose what matters. Presentation and depth
+flags are not change selectors and do not turn a topic into a change target.
+
+### Whole-system targets (`systems` only)
+
+`--all` selects the entire current implementation independently of the
+branch diff; no base resolution is needed. Reject `--all` combined with a
+change selector or a topic: use a topic alone for a subsystem. `--deep` and
+`--render auto|tui|web` may accompany any `systems` target and do not alter
+target resolution. Other understanding workflows do not gain `--all` or
+`--render` through this shared file.
 
 ## Investigation
 
