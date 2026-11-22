@@ -8,5 +8,6 @@ window-decoration = false
 confirm-close-surface = false
 command = tmux
 keybind = ctrl+shift+r=reload_config
+keybind = ctrl+,=unbind
 background-opacity = 0.88
 background-blur = 20
