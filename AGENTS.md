@@ -60,4 +60,5 @@ Guidance for automation agents working in this repository.
 - Shared agent workflows live under `etc/claude/commands/` and `etc/codex/skills/`.
 - Agent-neutral content shared by both lives in `etc/agents/` and is linked into `~/.claude/` and `~/.codex/`.
   This includes the global commit policy (`commit-policy.md`); keep agent-specific wording out of them.
+  A workflow with several shared files keeps them in its own subdirectory, linked as a whole (e.g. `etc/agents/epistemic-planning/`).
 - `etc/agents/review-scope.md` (review workflows) and `etc/agents/understanding-scope.md` (`explain`, `quiz`, `systems`) define the same Git target selectors; keep them in sync. The understanding-only `systems --all` target is separate from those selectors.

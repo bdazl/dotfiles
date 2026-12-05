@@ -71,6 +71,31 @@ the repository.
 Target and evidence rules live in [understanding-scope.md](etc/agents/understanding-scope.md);
 structural modeling and rendering rules live in [systems-model.md](etc/agents/systems-model.md).
 
+## Planning workflows
+
+| Claude Code | Codex | Purpose |
+|-------------|-------|---------|
+| `/work` | `$work` | Explore, ask the load-bearing questions, then plan |
+| `/epistemic-planning` | `$epistemic-planning` | Experimental: develop a traceable problem model before committing to a plan |
+
+`/epistemic-planning` treats planning as forming knowledge. It keeps the
+original request as an immutable root, separates what was expressed,
+observed, inferred, assumed, and decided, explores alternative assumption
+worlds only where the uncertainty is consequential, and derives a plan
+once the problem is understood well enough. It authorises inquiry, not
+implementation. For example:
+
+- `/epistemic-planning Build a periodic job that collects provider data and performs relevant updates`
+- Mid-inquiry, in plain language: "challenge that assumption", "keep both
+  open", "show what we understand", "derive an implementation plan".
+
+The operational rules live in
+[inquiry.md](etc/agents/epistemic-planning/inquiry.md). The ideas behind
+them, worked examples, and a method for evaluating the workflow against
+conventional planning are in [concepts.md](etc/agents/epistemic-planning/concepts.md),
+[examples.md](etc/agents/epistemic-planning/examples.md), and
+[evaluation.md](etc/agents/epistemic-planning/evaluation.md).
+
 ## Machine-local overrides
 The `local/` directory (not tracked) holds machine-specific config that is never checked in:
 
