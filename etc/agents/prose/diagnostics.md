@@ -27,6 +27,33 @@ A fresh combination is right when the idea is genuinely new and no
 established phrase covers it. Then it should be introduced once,
 deliberately, and not appear as if it were ordinary usage.
 
+## Idiom slips and double readings
+
+Small errors of idiom that a fluent reader notices at once and a review
+looking for rhetorical patterns tends to miss. They are often more
+frequent than the rhetorical problems, and each one costs the reader a
+moment.
+
+- **Calques** carry a construction over from another language, often the
+  language of the conversation in which the text was written. "Every node
+  must accept the write, also during a failover" renders a word that
+  means both "also" and "even"; English needs "even".
+- **Count and mass errors**: "The service sends a mail for each failed
+  payment." In American English *mail* is a mass noun, and the countable
+  word is *email*.
+- **Verbs that do not take their object**: one tells a story but explains
+  or describes a protocol, so "The next three sections tell the protocol"
+  stops the reader.
+- **Double readings**: "The job may not read the archive" can deny
+  permission or express doubt, and in a text about access control the
+  difference is the whole point. "The importer once wrote two rows per
+  record" can mean "used to" or "a single time". Choose the word that has
+  only the intended reading: *must not*, *is not allowed to*, *used to*.
+
+A double reading belongs among the ambiguities when the context does not
+settle which reading is meant. Regional variants are not errors; follow
+the variant the repository prescribes.
+
 ## Artificial parallelism
 
 A symmetrical construction imposed on thoughts that are not symmetrical.
