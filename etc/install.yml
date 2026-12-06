@@ -41,12 +41,14 @@
     ~/.claude/understanding-scope.md: etc/agents/understanding-scope.md
     ~/.claude/systems-model.md: etc/agents/systems-model.md
     ~/.claude/epistemic-planning: etc/agents/epistemic-planning
+    ~/.claude/prose: etc/agents/prose
     ~/.codex/AGENTS.md: etc/codex/AGENTS.md
     ~/.codex/commit-policy.md: etc/agents/commit-policy.md
     ~/.codex/review-scope.md: etc/agents/review-scope.md
     ~/.codex/understanding-scope.md: etc/agents/understanding-scope.md
     ~/.codex/systems-model.md: etc/agents/systems-model.md
     ~/.codex/epistemic-planning: etc/agents/epistemic-planning
+    ~/.codex/prose: etc/agents/prose
     ~/.codex/skills/work: etc/codex/skills/work
     ~/.codex/skills/defect-review: etc/codex/skills/defect-review
     ~/.codex/skills/design-review: etc/codex/skills/design-review
@@ -54,6 +56,7 @@
     ~/.codex/skills/quiz: etc/codex/skills/quiz
     ~/.codex/skills/systems: etc/codex/skills/systems
     ~/.codex/skills/epistemic-planning: etc/codex/skills/epistemic-planning
+    ~/.codex/skills/prose: etc/codex/skills/prose
     ~/.conan/conan.conf: etc/conan/conan.conf
     ~/.config/atuin/config.toml: etc/atuin/config.toml
     ~/.config/cheat/conf.yml: etc/cheat/conf.yml

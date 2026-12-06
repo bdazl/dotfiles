@@ -96,6 +96,29 @@ conventional planning are in [concepts.md](etc/agents/epistemic-planning/concept
 [examples.md](etc/agents/epistemic-planning/examples.md), and
 [evaluation.md](etc/agents/epistemic-planning/evaluation.md).
 
+## Writing workflows
+
+| Claude Code | Codex | Purpose |
+|-------------|-------|---------|
+| `/prose` | `$prose` | Diagnose and revise unnatural prose, and leave good prose alone |
+
+`/prose` is an editor for language rather than content. It explains why a
+passage distracts the reader, rebuilds the thought in natural prose, and
+checks that the revision keeps every claim, condition and guarantee of the
+original. It does not verify facts or restructure documents. For example:
+
+- `/prose docs/architecture.md` — diagnose and revise in place.
+- `/prose --review docs/` — diagnose and propose revisions only.
+- `/prose --working` — review the prose in uncommitted changes, with the
+  same Git selectors as the review workflows.
+- `/prose --compare "first wording" "second wording"`
+- `/prose --calibrate` — work through examples together and, with
+  approval, extend the reference material.
+
+The workflow lives in [editing.md](etc/agents/prose/editing.md). Its
+diagnostic vocabulary, analyzed exemplars, annotated revisions and
+evaluation corpus are beside it in [etc/agents/prose](etc/agents/prose).
+
 ## Machine-local overrides
 The `local/` directory (not tracked) holds machine-specific config that is never checked in:
 

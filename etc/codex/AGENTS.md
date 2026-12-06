@@ -26,5 +26,6 @@ Add or remove entries here to compose the global policy set. Keep environment-sp
 - `$systems` — read-only exploration of system components, responsibilities, boundaries, and dependencies.
 - `$quiz` — interactive, read-only quiz on a change or part of the system.
 - `$epistemic-planning` — experimental inquiry that develops a traceable problem model before committing to a plan.
+- `$prose` — editorial review and revision of prose for idiom, rhythm, emphasis, and proportion.
 
 Keep each Codex skill aligned with the corresponding command in `etc/claude/commands/`.
