@@ -202,9 +202,12 @@ example of two IDs committing out of order.
 > client has received every update.
 
 Kept unchanged. The two sentences share a subject and a verb because they
-contrast two conclusions the same evidence might support. Splitting them
-differently or removing the negative would hide the distinction they
-exist to make.
+contrast two conclusions the same evidence might support. The contrast
+must survive revision, since it is the distinction the passage exists to
+make. Whether it stays two sentences or becomes one ("… shows that the
+connection is alive, not that the client has received every update") is
+a matter of rhythm, and a revision of the surrounding paragraph may
+choose either.
 
 ## R11 · Overcorrection
 
