@@ -34,9 +34,9 @@ Parallel grammar tells the reader that the parts are parallel in meaning:
 the same kind of claim, at the same level, about comparable things. When
 they are not, the reader looks for a relationship that is not there.
 
-> The audit entry leaves out what its readers need not see, the alert
-> exists only for those it reaches, and a task is an instruction about
-> work still to be done.
+> The audit entry omits what its audience has no need to see, the alert
+> is there only for whoever it reaches, and a task is a directive about
+> work that remains.
 
 Three observations of different kinds, about three different records, are
 cast as a balanced triplet. Each would read naturally as its own sentence,
@@ -57,7 +57,7 @@ than what the thing is, and a list of exclusions has no natural end:
 why these six and not a seventh?
 
 > This document describes concepts. It defines no schema, no wire format,
-> no class hierarchy, no serialization, no ordering key and no transport.
+> no class hierarchy, no encoding, no sort key and no network protocol.
 
 One sentence saying what the document does, followed by one saying where
 the excluded decisions are made, usually serves better.
