@@ -126,6 +126,12 @@ Verifying the revision turned up a factual question, reported separately:
 has obligations for. A stylistic edit should not settle that silently,
 so the revision says "events" and the question goes to the author.
 
+Two independent reviews without this guidance defended the original
+sentence as an earned balance between a property and its risk. A human
+editor judged it artificial. The content is a real trade-off, but a
+trade-off reads more naturally as a claim followed by its risk than as a
+pair of verdicts.
+
 ## R6 · "At the time of telling"
 
 > Permission is resolved from present authoritative state and the
@@ -223,6 +229,25 @@ Kept unchanged. The list after the colon is short and concrete. "It still
 happened" is three words because it is the point the section rests on,
 and it follows the example that makes it true. Compare R7, where similar
 closing sentences repeat a point the paragraph has already made.
+
+## R13 · A closing antithesis
+
+> A historical reference stays as it was. The refund concerns the order
+> as it was then, even if the order is later merged into another account
+> or the customer reopens it. The system's current relations change, and
+> the relations an event records do not.
+
+The last sentence restates the first as a balanced maxim. It is true and
+well formed, which is why an unguided review kept it, saying that the
+antithesis carried the claim. But the paragraph has already made the
+claim and shown it with an example, so the antithesis only adds weight.
+
+> A historical reference stays as it was. The refund concerns the order
+> as it was then, even if the order is later merged into another account
+> or the customer reopens it.
+
+Kept: the claim and the example. Ending on the example lets the reader
+apply the rule rather than hear it twice.
 
 ## Adding a revision
 

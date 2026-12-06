@@ -112,6 +112,12 @@ the claim and its reason without asking the reader to admire them. The
 test is proportion. A strong construction fits a strong or surprising
 claim. When every paragraph ends with one, none of them stands out.
 
+A second test is whether the paragraph has already made the point. A
+closing antithesis that restates it is overproduction even when it is true
+and well formed, and reviewers tend to defend such sentences for exactly
+that reason: nothing in them is wrong. R5 and R13 in `revisions.md` are
+examples that unguided reviews kept and a human editor removed.
+
 ## Metaphorical overextension
 
 A technical concept with a metaphorical name, carried into ordinary
