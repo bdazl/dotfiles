@@ -62,6 +62,11 @@ trying to say. Separate what the passage claims from the way it currently
 says it. Write the claims down plainly for yourself when the sentence is
 dense: that is usually where the trouble shows.
 
+When the passage uses terms that a glossary, a model or a decision record
+defines, read their definitions. A term used against its definition, such
+as calling something an event in a model where it is a projection, is
+worth reporting even when the repair is not stylistic.
+
 If the meaning is ambiguous, do not choose the reading that makes the
 nicest sentence. Report the ambiguity, state the readings, and revise only
 what does not depend on the choice.
