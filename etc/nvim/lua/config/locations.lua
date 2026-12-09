@@ -3,10 +3,28 @@
 -- The list opens with focus, preselects the entry at the cursor and previews
 -- each entry in the originating window as the selection moves. <CR> accepts
 -- and closes the list; q/<Esc> restore the original view and close it.
+-- While the list is open, every listed range is highlighted in the previewed
+-- buffers, the selected one more strongly.
 
 local M = {}
 
 local group = vim.api.nvim_create_augroup('UserLocationPicker', { clear = true })
+local ns = vim.api.nvim_create_namespace('UserLocationPicker')
+local ns_current = vim.api.nvim_create_namespace('UserLocationPickerCurrent')
+
+-- Highlight the range of a quickfix item; columns are 1-based, end exclusive
+local function highlight(item, namespace, hl_group, priority)
+    if item.end_lnum == 0 then
+        return
+    end
+    pcall(vim.api.nvim_buf_set_extmark, item.bufnr, namespace, item.lnum - 1, math.max(item.col - 1, 0), {
+        end_row = item.end_lnum - 1,
+        end_col = math.max(item.end_col - 1, 0),
+        hl_group = hl_group,
+        priority = priority,
+        strict = false,
+    })
+end
 
 -- Treesitter node types treated as "functions" for centering
 local scope_patterns = { 'function', 'method', 'class', 'struct', 'impl', 'interface', 'type_spec', 'type_declaration' }
@@ -131,8 +149,35 @@ function M.on_list(opts)
     local qf_buf = vim.api.nvim_get_current_buf()
     vim.api.nvim_win_set_cursor(qf_win, { idx, 0 })
 
+    -- Buffers holding highlights, marked once when first previewed
+    local marked = {}
+
+    local function preview(item)
+        show(origin_win, item)
+        local buf = item.bufnr
+        if not marked[buf] then
+            marked[buf] = true
+            for _, other in ipairs(items) do
+                if other.bufnr == buf then
+                    highlight(other, ns, 'LspReferenceText', 200)
+                end
+            end
+        end
+        for b in pairs(marked) do
+            vim.api.nvim_buf_clear_namespace(b, ns_current, 0, -1)
+        end
+        highlight(item, ns_current, 'CurSearch', 210)
+    end
+
     local function cleanup()
         vim.api.nvim_clear_autocmds({ group = group })
+        for buf in pairs(marked) do
+            if vim.api.nvim_buf_is_valid(buf) then
+                vim.api.nvim_buf_clear_namespace(buf, ns, 0, -1)
+                vim.api.nvim_buf_clear_namespace(buf, ns_current, 0, -1)
+            end
+        end
+        marked = {}
         for _, lhs in ipairs({ '<CR>', 'q', '<Esc>' }) do
             pcall(vim.keymap.del, 'n', lhs, { buffer = qf_buf })
         end
@@ -188,7 +233,7 @@ function M.on_list(opts)
             vim.fn.setqflist({}, 'a', { id = qf.id, idx = row })
             local item = items[row]
             if item and item.valid == 1 then
-                show(origin_win, item)
+                preview(item)
             end
         end,
     })
@@ -204,7 +249,7 @@ function M.on_list(opts)
     vim.keymap.set('n', 'q', function() finish(false) end, map_opts)
     vim.keymap.set('n', '<Esc>', function() finish(false) end, map_opts)
 
-    show(origin_win, items[idx])
+    preview(items[idx])
 end
 
 return M
