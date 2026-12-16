@@ -27,10 +27,21 @@ return {
     {
         'nvim-treesitter/nvim-treesitter',
         enabled = not vim.g.lite,
+        lazy = false,
         build = ':TSUpdate',
-        opts = {
-            ensure_installed = { 'python', 'go', 'haskell', 'terraform', 'lua', 'bash', 'vim', 'vimdoc', 'yaml', 'json', 'markdown' },
-            highlight = { enable = true },
-        },
+        config = function()
+            local parsers = { 'python', 'go', 'haskell', 'terraform', 'lua', 'bash', 'vim', 'vimdoc', 'yaml', 'json', 'markdown', 'odin' }
+            require('nvim-treesitter').install(parsers)
+
+            vim.api.nvim_create_autocmd('FileType', {
+                group = vim.api.nvim_create_augroup('UserTreesitter', { clear = true }),
+                callback = function(ev)
+                    local lang = vim.treesitter.language.get_lang(vim.bo[ev.buf].filetype)
+                    if vim.tbl_contains(parsers, lang) then
+                        pcall(vim.treesitter.start, ev.buf, lang)
+                    end
+                end,
+            })
+        end,
     },
 }

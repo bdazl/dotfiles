@@ -7,7 +7,7 @@ return {
     {
         'mason-org/mason-lspconfig.nvim',
         opts = {
-            ensure_installed = { 'pyright', 'gopls', 'terraformls' },
+            ensure_installed = { 'pyright', 'gopls', 'terraformls', 'ols' },
         },
         dependencies = {
             { 'mason-org/mason.nvim', opts = {} },
